@@ -23,8 +23,8 @@ MonoBehaviour:
   m_OverrideGlobalSceneList: 1
   m_Scenes:
   - m_enabled: 1
-    m_path: Assets/Scenes/Pertemuan07_ARSetup.unity
-    m_guid: 99c9720ab356a0642a771bea13969a05
+    m_path: Assets/Scenes/Pertemuan11_ObjectOnMarker .unity
+    m_guid: faa598b860b416841b9a6afb89a717be
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
@@ -56,7 +56,7 @@ MonoBehaviour:
         m_ExportAsGoogleAndroidProject: 0
         m_DebugSymbolLevel: 1
         m_DebugSymbolFormat: 5
-        m_CurrentDeploymentTargetId: __builtin__target_all
+        m_CurrentDeploymentTargetId: RRCX606DVLW
         m_BuildType: 2
         m_LinkTimeOptimization: 0
         m_BuildAppBundle: 0

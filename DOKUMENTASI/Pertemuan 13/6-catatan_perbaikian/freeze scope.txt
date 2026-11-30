@@ -1,0 +1,27 @@
+FREEZE SCOPE - PERTEMUAN 13
+Nama         Santri Wani
+NIM          2924008
+Project      AR_2924020_SANTRIWANI_finalproject
+Perangkat    Android (SamsuNG A15 5G)
+
+1. FITUR WAJIB DIPERTAHANKAN (FREEZE)
+- AR Session dan kamera ARCore berjalan normal.
+- Deteksi image marker melalui AR Tracked Image Manager.
+- Pemunculan prefab objek 3D gedung tepat di atas marker.
+- Interaksi rotasi objek 3D (tombol Rotate Left dan Rotate Right).
+- Interaksi skala (tombol Scale Up dan Scale Down) objek 3D.
+- InfoPanel (judul & deskripsi) serta ControlPanel tampil jelas di layar.
+- Feedback audio (AudioSource) aktif saat tombol interaksi ditekan.
+
+2. KATEGORI PERBAIKAN (BOLEH DIKERJAKAN)
+- Memindahkan tag ARObject ke child model 3D agar rotasi tidak tertimpa AR Tracked Image Manager dan arah putar kirikanan konsisten.
+- Mempertahankan dan memastikan batas minimalmaksimal scale (Mathf.Clamp) agar objek tidak hilang atau terlalu besar.
+- Menaikkan margin bawah ControlPanel serta merapikan posisi InfoPanel agar aman dari notch dan navigation bar Android.
+- Menghapus asset atau scene uji coba lama yang tidak terpakai serta mengoptimalkan ukuran texture.
+- Memperbaiki error merah atau warning penting di Console Unity sebelum build final.
+
+3. KATEGORI FITUR BARU (DIBEKUKAN  DILARANG)
+- Tidak menambah scene baru.
+- Tidak menambah sistem login atau database baru.
+- Tidak mengganti tema atau seluruh model 3D gedung utama.
+- Tidak mengubah struktur framework AR Foundation  ARCore.

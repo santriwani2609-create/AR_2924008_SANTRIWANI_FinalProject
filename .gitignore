@@ -82,6 +82,8 @@ mono_crash.*
 
 # Build binaries - gunakan Release bila perlu
 *.apk
+*.apk
+!DOKUMENTASI/Pertemuan UAS FINAL/UAS_AR_2924008_Santri Wani_APK/*.apk
 *.aab
 *.unitypackage
 *.app
@@ -99,6 +101,8 @@ mono_crash.*
 
 # Builds
 *.apk
+*.apk
+!DOKUMENTASI/Pertemuan UAS FINAL/UAS_AR_2924008_Santri Wani_APK/*.apk
 *.aab
 *.unitypackage
 *.unitypackage.meta

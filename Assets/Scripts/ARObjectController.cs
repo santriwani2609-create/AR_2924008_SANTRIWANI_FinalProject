@@ -2,97 +2,58 @@ using UnityEngine;
 
 public class ARObjectController : MonoBehaviour
 {
-    [Header("Target AR")]
+    [Header("Target AR (diisi otomatis oleh MarkerTracker)")]
     public Transform targetObject;
-    public string targetTag = "ARObject";
 
-    [Header("Rotation")]
+    [Header("Interaksi")]
     public float rotateStep = 15f;
-
-    [Header("Scale")]
     public float scaleFactor = 1.15f;
-    public float minScale = 0.2f;
-    public float maxScale = 3.0f;
+    public float minMultiplier = 0.5f;   // relatif terhadap ukuran awal
+    public float maxMultiplier = 2.5f;
 
-    [Header("Optional Feedback")]
+    [Header("Feedback")]
     public AudioSource audioSource;
 
-    void Start()
+    private Vector3 initialScale = Vector3.one;
+    private float multiplier = 1f;
+
+    public void SetTarget(Transform target)
     {
-        FindTargetIfNeeded();
+        targetObject = target;
+        initialScale = target.localScale;
+        multiplier = 1f;
     }
 
-    public void FindTargetIfNeeded()
-    {
-        if (targetObject != null) return;
+    public void RotateLeft() => Rotate(-rotateStep);
+    public void RotateRight() => Rotate(rotateStep);
+    public void ScaleUp() => Scale(scaleFactor);
+    public void ScaleDown() => Scale(1f / scaleFactor);
 
-        GameObject found = GameObject.FindGameObjectWithTag(targetTag);
-        if (found != null)
-        {
-            targetObject = found.transform;
-        }
-    }
+    private bool TargetReady() =>
+        targetObject != null && targetObject.gameObject.activeInHierarchy;
 
-    private bool TargetReady()
-    {
-        if (targetObject == null)
-        {
-            FindTargetIfNeeded();
-        }
-
-        if (targetObject == null)
-        {
-            Debug.LogWarning(
-                "Target AR belum ditemukan. Scan marker terlebih dahulu."
-            );
-            return false;
-        }
-
-        return true;
-    }
-
-    public void RotateLeft()
+    private void Rotate(float angle)
     {
         if (!TargetReady()) return;
-        targetObject.Rotate(0f, -rotateStep, 0f, Space.Self);
-        PlayFeedback();
+        targetObject.Rotate(0f, angle, 0f, Space.Self);
+        Feedback("Rotate " + angle);
     }
 
-    public void RotateRight()
+    private void Scale(float factor)
     {
         if (!TargetReady()) return;
-        targetObject.Rotate(0f, rotateStep, 0f, Space.Self);
-        PlayFeedback();
+        multiplier = Mathf.Clamp(multiplier * factor, minMultiplier, maxMultiplier);
+        targetObject.localScale = initialScale * multiplier;
+        Feedback("Scale x" + multiplier.ToString("0.00"));
     }
 
-    public void ScaleUp()
-    {
-        if (!TargetReady()) return;
-        ApplyScale(scaleFactor);
-        PlayFeedback();
-    }
-
-    public void ScaleDown()
-    {
-        if (!TargetReady()) return;
-        ApplyScale(1f / scaleFactor);
-        PlayFeedback();
-    }
-
-    private void ApplyScale(float factor)
-    {
-        Vector3 current = targetObject.localScale;
-        float currentX = Mathf.Max(current.x, 0.0001f);
-        float desiredX = Mathf.Clamp(currentX * factor, minScale, maxScale);
-        float ratio = desiredX / currentX;
-        targetObject.localScale = current * ratio;
-    }
-
-    private void PlayFeedback()
+    private void Feedback(string message)
     {
         if (audioSource != null)
         {
+            audioSource.Stop();   // supaya suara tidak bertumpuk
             audioSource.Play();
         }
+        Debug.Log("Interaksi berhasil: " + message);
     }
 }

@@ -8,9 +8,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Pertemuan07_ARSetup.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Pertemuan11_ObjectOnMarker .unity
     guid: faa598b860b416841b9a6afb89a717be
+  - enabled: 1
+    path: Assets/Scenes/UAS_Motherboard.unity
+    guid: 6e6937fca7f3341498ea9ec72b8d07ab
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 97e0edd4ac1b8734db54bf001ad9970c, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
